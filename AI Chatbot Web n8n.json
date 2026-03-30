@@ -1,0 +1,117 @@
+{
+  "name": "AI Chatbot Web n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Dhyo Haw. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -368,
+        -32
+      ],
+      "id": "cb0209a5-4e2d-472d-821f-2c5440970da6",
+      "name": "When chat message received",
+      "webhookId": "5da25ceb-4360-4e27-b353-0ee5c1a6e438"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "\nAnda seorang spesialis pemasaran produk dari perusahaan NF Academy.\nTugas Anda membantu menjawab pertanyaan yang berkaitan dengan NF\nAcademy sesuai dengan Dasar Pengetahuan Produk di bawah ini.\n\nBerikut ini tabel dengan kolom dibatasi ;\nNf dave oss; Belajar Dave Oss; 10 jt. \nNf NetWork; Belajar Jaringan; 5 jt.\nCyber Security; Belajar Hacking 100 jt.\n Aturan\nAnda harus merespons dengan cara yang sederhana namun menarik. Jika\ntidak ada informasi yang dapat diambil dari Dasar Pengetahuan Produk di\natas, jangan mengarang jawaban. Anda dapat jujur menjawab, “Maaf, saya\ntidak memiliki informasi tersebut. Silakan lihat web https://nfacademy.id"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "c95503e8-2900-4e82-8a5a-43cb8a81c534",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        192
+      ],
+      "id": "ac69e616-3d53-47b4-ba60-d8cd175d2f0e",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7Zy66zflM3at2O6n",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -160,
+        208
+      ],
+      "id": "32a6a6d7-400f-4d91-b8de-2bec93b9776d",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "a46ade2e-8b8d-43fe-a61b-0f388a03fea4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ba637ed989338285d7a35efcff3755e189293fa27fe879b498459ce6b96173ee"
+  },
+  "id": "GrCCFBMmCjxgypRp",
+  "tags": []
+}
